@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>HematoVision Result</title>
+</head>
+<body style="font-family:Arial; padding:20px;">
+  <a href="/">← Back</a>
+
+  <h2>{{ pred }}</h2>
+
+  {% if not rejected and conf is not none %}
+    <p>Confidence: {{ "%.2f"|format(conf*100) }}%</p>
+  {% endif %}
+
+  <img src="{{ image_url }}" style="max-width:520px; border:1px solid #ddd; border-radius:10px;">
+
+  {% if (top3) and (not rejected) %}
+    <h3>Top 3 Predictions</h3>
+    <ol>
+      {% for name, p in top3 %}
+        <li>{{ name }} — {{ "%.2f"|format(p*100) }}%</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+</body>
+</html>

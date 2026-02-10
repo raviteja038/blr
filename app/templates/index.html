@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>HematoVision</title>
+</head>
+<body style="font-family:Arial; padding:20px;">
+  <h2>HematoVision – Blood Cell Classification</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul style="color:red;">
+        {% for msg in messages %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  {% if not model_exists %}
+    <p style="color: orange;">⚠️ Model not found. Train first: <b>python train.py</b></p>
+  {% else %}
+    <p style="color: green;">✅ Model loaded. Upload a blood cell microscope image.</p>
+  {% endif %}
+
+  <form action="/predict" method="post" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required />
+    <button type="submit">Upload & Predict</button>
+  </form>
+</body>
+</html>
